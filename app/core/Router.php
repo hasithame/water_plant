@@ -36,6 +36,9 @@ class Router
         if ($basePath && str_starts_with($uri, $basePath)) {
             $uri = substr($uri, strlen($basePath)) ?: '/';
         }
+        if ($uri === '/index.php' || str_ends_with($uri, '/index.php')) {
+            $uri = '/';
+        }
         $uri = rtrim($uri, '/') ?: '/';
 
         foreach ($this->routes as $route) {
